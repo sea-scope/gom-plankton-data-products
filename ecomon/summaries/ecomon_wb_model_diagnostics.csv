@@ -1,0 +1,6 @@
+"station","variable","season","r_sq","dev_expl","n","scale_est","doy_edf","doy_p","year_edf","year_p","year_sig","doy_k_index","doy_k_p","year_k_index","year_k_p","uniformity_p","outliers_p","dispersion_p","gate_reason","model_pass"
+"EcoMon_WB","CI","phenology",0.3171,32.9,577,8891.644184,7.26,0,2.79,0.2097,FALSE,0.9,0.01,0.671,0,0.0494,0.1103,0.764,NA,NA
+"EcoMon_WB","CI","spring",0.318,33.6,110,14264.488598,1,0,1.87,0.1576,FALSE,1.127,0.887,0.803,0.02,0.8608,1,0.854,"year_not_significant",FALSE
+"EcoMon_WB","CI","summer",0.1019,12.52,175,11212.451292,3.27,0.00486,1.24,0.2354,FALSE,0.898,0.075,0.671,0,0.0694,0.2953,0.812,"year_not_significant",FALSE
+"EcoMon_WB","CI","fall",0.1938,22.61,207,5092.531734,1.41,0.4294,6.83,5.677e-07,TRUE,0.828,0.01,0.625,0,0.2332,0.339,0.666,"pass",TRUE
+"EcoMon_WB","CI","winter",0.6075,65.06,85,1538.803683,2.7,0.0004222,6.53,1.444e-06,TRUE,0.913,0.152,0.928,0.238,0.7182,1,0.454,"pass",TRUE

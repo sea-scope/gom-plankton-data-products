@@ -8,7 +8,7 @@
 # preparation layer never needs to know where the data came from.
 #
 # Supported sources:
-#   "excel"  — UBER zoobio vertical Excel files (OneDrive)
+#   "excel"  — UBER zoobio vertical Excel files (SENTINEL_UBER_DIR, settings.R)
 #   "erddap" — stub, not yet implemented
 #
 # MBON supplement (CMTS only):

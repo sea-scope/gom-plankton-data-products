@@ -8,6 +8,7 @@ Prepared datasets and web viewers for Gulf of Maine plankton and environmental i
 | [`sentinel/`](sentinel/) | WBTS and CMTS station time series: *Calanus* abundance, stage index, mesozooplankton biomass, GAM-based anomalies | `sentinel/data/prepared/`, `sentinel/summaries/` |
 | [`satellite/`](satellite/) | NOAA OISST v2.1 SST and ESA OC-CCI v6 chlorophyll-a: 8-day composites and daily means over CINAR and CPO polygons and 5 km buffers around WBTS/CMTS | `satellite/summaries/` |
 | [`cpr/`](cpr/) | Continuous Plankton Recorder, Western Scotian Shelf: annual *C. finmarchicus* CV–CVI and zooplankton energy (ZCEI) indices, biological year Aug–Jul | `cpr/data/` |
+| [`ecomon/`](ecomon/) | Work in progress, not published: EcoMon Wilkinson Basin (stratum 37) *C. finmarchicus* index built like the WBTS CI. Not in `run_pipeline.R` | none yet |
 | [`geography/`](geography/) | Shared region polygons (CINAR, CPO/SBNMS, EcoMon strata, Bay of Fundy critical habitat) and the region maps | the polygon CSVs |
 
 `index.html` is the landing page. Each product's pages sit in its folder.
@@ -23,10 +24,11 @@ Prepared datasets and web viewers for Gulf of Maine plankton and environmental i
 
 | Subfolder | Contents | Source |
 |---|---|---|
-| `dfo_bioenergy_3d/` | DFO Bioenergy_3D `*.rds` files (~8.8 GB) | DFO (Caroline Lehoux, Eve Rioux) |
+| `../../Cameron_Working_Files/Bioenergy_3D/` (outside the data folder; `SEASCOPE_DFO` overrides) | DFO Bioenergy_3D `*.rds` files (~8.8 GB) | DFO (Caroline Lehoux, Eve Rioux) |
 | `satellite_erddap_cache/` | NetCDF cache | downloaded from ERDDAP by the satellite run script |
-| `sentinel_uber/` | raw station spreadsheets (UBER and MBON Excel files) | WHOI Zooplankton Lab. Not public |
+| `zoo_lab_data/` | WHOI Zooplankton Lab files; the sentinel ingest reads the UBER and MBON Excel files | WHOI Zooplankton Lab. Not public |
 | `cpr/` | `WSS_data_per_tow.csv`, raw CPR tows | J. Pinti (NERACOOS/GMRI). Not public |
+| `ecomon/` | `EcoMon_Plankton_Data_v3_11_test.csv` (one row per tow, 1977–2024) and its documentation page | NOAA NEFSC EcoMon |
 
 ## Status (2026-11-13)
 

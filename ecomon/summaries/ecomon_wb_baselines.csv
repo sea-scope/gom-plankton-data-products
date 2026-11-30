@@ -1,0 +1,5 @@
+"station","variable","season","reference_start","reference_end","n_years","baseline_mean","baseline_sd"
+"EcoMon_WB","CI","fall",2004,2010,7,52912.5496,8101.7319
+"EcoMon_WB","CI","spring",2004,2010,7,52267.7649,203.7236
+"EcoMon_WB","CI","summer",2004,2010,7,63380.9156,682.4927
+"EcoMon_WB","CI","winter",2004,2010,7,27381.4218,3710.2577
