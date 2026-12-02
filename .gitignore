@@ -12,11 +12,6 @@
 /sentinel/data/raw/
 /cpr/data/tows/
 
-# Web viewer images for the DFO biomass and satellite products: re-rendered at
-# 150 dpi on the next full pipeline run, then committed (2026-11-13)
-/spm_biomass/plots/*/
-/satellite/plots/*/
-
 # OS clutter
 .DS_Store
 Thumbs.db

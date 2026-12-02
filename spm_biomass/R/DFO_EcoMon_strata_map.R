@@ -68,6 +68,7 @@ if (file.exists(bathy_cache)) {
 } else {
   cat("Downloading bathymetry data...\n")
   bathy <- getNOAA.bathy(lon1 = -76, lon2 = -63, lat1 = 38, lat2 = 46, resolution = 1)
+  dir.create(dirname(bathy_cache), recursive = TRUE, showWarnings = FALSE)   # cache/ is gitignored
   save(bathy, file = bathy_cache)
   cat("Bathymetry cached to", bathy_cache, "\n")
 }

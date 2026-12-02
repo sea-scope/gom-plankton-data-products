@@ -138,6 +138,7 @@ if (!file.exists(strata_cache)) {
     geometry    = st_sfc(strata_list, crs = 4326)
   )
 
+  dir.create(dirname(strata_cache), recursive = TRUE, showWarnings = FALSE)   # cache/ is gitignored
   saveRDS(ecomon_polygons, strata_cache)
   cat("  Cached to:", strata_cache, "\n")
 } else {

@@ -115,7 +115,7 @@ load_cinar_polygons <- function() {
     geometry    = st_sfc(strata_list, crs = 4326)
   )
 
-  if (!dir.exists("cache")) dir.create("cache", recursive = TRUE)
+  dir.create(dirname(cache_path), recursive = TRUE, showWarnings = FALSE)   # cache/ is gitignored
   saveRDS(sf_obj, cache_path)
   sf_obj
 }
