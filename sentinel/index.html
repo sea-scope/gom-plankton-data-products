@@ -225,7 +225,7 @@
 
     <h3>Analysis Methods</h3>
     <p>The analysis uses Generalized Additive Models (GAMs) fit separately for each station and variable: one full-year model for the phenology plots, and one model per season for the anomalies. Each GAM includes a smooth term for day of year (a cyclic spline in the full-year model, a cubic regression spline in the seasonal models) and a smooth term for year, fit by REML. <em>Calanus</em> abundance and biomass are square-root transformed for model fitting; all reported values are back-transformed to the natural scale.</p>
-    <p>An anomaly is the difference between a year&rsquo;s GAM-fitted value and the mean of fitted values across the reference-period years, both evaluated at the mid-season day of year. Uncertainty is estimated by drawing 1,000 samples from the GAM coefficient posterior and computing the anomaly for each draw; the 2.5th and 97.5th percentiles form the 95% credible interval. A bar is colored blue or red only when this interval does not cross zero.</p>
+    <p>An anomaly is the difference between a year&rsquo;s GAM-fitted value and the mean of fitted values across the reference-period years, both evaluated at the mid-season day of year. Uncertainty is estimated by drawing 10,000 samples from the GAM coefficient posterior and computing the anomaly for each draw; the 2.5th and 97.5th percentiles form the 95% credible interval. A bar is colored blue or red only when this interval does not cross zero.</p>
 
     <h3>When a Plot Is Not Available</h3>
     <p>An anomaly plot is shown only when the seasonal GAM behind it passes two checks. First, the model residuals must meet the model assumptions, assessed with simulated-residual tests for uniformity and dispersion (DHARMa; p &ge; 0.05). Second, the year term must be significant (p &lt; 0.05); without it, the model cannot distinguish any year from the reference period. When either check fails, the plot is replaced by &ldquo;Plot Not Available&rdquo; with the reason, and the dashboard lists that season as &ldquo;Not Available&rdquo;. The checks are repeated each time new data are added, so a season can become available as the record grows.</p>
@@ -283,23 +283,6 @@
     DW: "Total Mesozooplankton Biomass"
   };
 
-  /* === Dashboard data (embedded fallback) === */
-  var DASHBOARD_DATA = [
-    {"station":"WBTS","variable":"CI","season":"spring","current_year":2025,"status":"0","trend_direction":"down"},
-    {"station":"WBTS","variable":"CI","season":"summer","current_year":2025,"status":"0","trend_direction":"down"},
-    {"station":"WBTS","variable":"CI","season":"fall","current_year":2025,"status":"-","trend_direction":"up"},
-    {"station":"WBTS","variable":"CI","season":"winter","current_year":2025,"status":"-","trend_direction":"up"},
-    {"station":"WBTS","variable":"DW","season":"spring","current_year":2025,"status":"0","trend_direction":"down"},
-    {"station":"WBTS","variable":"DW","season":"summer","current_year":2025,"status":"-","trend_direction":"down"},
-    {"station":"WBTS","variable":"DW","season":"fall","current_year":2025,"status":"-","trend_direction":"down"},
-    {"station":"WBTS","variable":"DW","season":"winter","current_year":2025,"status":"-","trend_direction":"up"},
-    {"station":"CMTS","variable":"CI","season":"spring","current_year":2025,"status":"0","trend_direction":"down"},
-    {"station":"CMTS","variable":"CI","season":"summer","current_year":2025,"status":"-","trend_direction":"down"},
-    {"station":"CMTS","variable":"CI","season":"winter","current_year":2025,"status":"-","trend_direction":"down"},
-    {"station":"CMTS","variable":"DW","season":"spring","current_year":2025,"status":"+","trend_direction":"up"},
-    {"station":"CMTS","variable":"DW","season":"summer","current_year":2025,"status":"-","trend_direction":"down"},
-    {"station":"CMTS","variable":"DW","season":"winter","current_year":2025,"status":"-","trend_direction":"down"}
-  ];
 
   /* === Metadata fallback === */
   var METADATA_FALLBACK = {"product":"sentinel_indicators","stations":["WBTS","CMTS"],"variables":["CI","CSI","DW"],"plot_types":["phenology","seasonal","anomaly","anomaly_bar"],"entries":[{"station":"WBTS","variable":"CI","plot_type":"phenology","file":"WBTS/WBTS_CI_phenology.png"},{"station":"WBTS","variable":"CI","plot_type":"anomaly_bar","file":"WBTS/WBTS_CI_anomaly_bar_spring.png","seasons":["spring"]},{"station":"WBTS","variable":"CI","plot_type":"anomaly_bar","file":"WBTS/WBTS_CI_anomaly_bar_summer.png","seasons":["summer"]},{"station":"WBTS","variable":"CI","plot_type":"anomaly_bar","file":"WBTS/WBTS_CI_anomaly_bar_fall.png","seasons":["fall"]},{"station":"WBTS","variable":"CI","plot_type":"anomaly_bar","file":"WBTS/WBTS_CI_anomaly_bar_winter.png","seasons":["winter"]},{"station":"WBTS","variable":"CSI","plot_type":"phenology","file":"WBTS/WBTS_CSI_phenology.png"},{"station":"WBTS","variable":"DW","plot_type":"phenology","file":"WBTS/WBTS_DW_phenology.png"},{"station":"WBTS","variable":"DW","plot_type":"anomaly_bar","file":"WBTS/WBTS_DW_anomaly_bar_spring.png","seasons":["spring"]},{"station":"WBTS","variable":"DW","plot_type":"anomaly_bar","file":"WBTS/WBTS_DW_anomaly_bar_summer.png","seasons":["summer"]},{"station":"WBTS","variable":"DW","plot_type":"anomaly_bar","file":"WBTS/WBTS_DW_anomaly_bar_fall.png","seasons":["fall"]},{"station":"WBTS","variable":"DW","plot_type":"anomaly_bar","file":"WBTS/WBTS_DW_anomaly_bar_winter.png","seasons":["winter"]},{"station":"CMTS","variable":"CI","plot_type":"phenology","file":"CMTS/CMTS_CI_phenology.png"},{"station":"CMTS","variable":"CI","plot_type":"anomaly_bar","file":"CMTS/CMTS_CI_anomaly_bar_spring.png","seasons":["spring"]},{"station":"CMTS","variable":"CI","plot_type":"anomaly_bar","file":"CMTS/CMTS_CI_anomaly_bar_summer.png","seasons":["summer"]},{"station":"CMTS","variable":"CI","plot_type":"anomaly_bar","file":"CMTS/CMTS_CI_anomaly_bar_winter.png","seasons":["winter"]},{"station":"CMTS","variable":"CSI","plot_type":"phenology","file":"CMTS/CMTS_CSI_phenology.png"},{"station":"CMTS","variable":"DW","plot_type":"phenology","file":"CMTS/CMTS_DW_phenology.png"},{"station":"CMTS","variable":"DW","plot_type":"anomaly_bar","file":"CMTS/CMTS_DW_anomaly_bar_spring.png","seasons":["spring"]},{"station":"CMTS","variable":"DW","plot_type":"anomaly_bar","file":"CMTS/CMTS_DW_anomaly_bar_summer.png","seasons":["summer"]},{"station":"CMTS","variable":"DW","plot_type":"anomaly_bar","file":"CMTS/CMTS_DW_anomaly_bar_winter.png","seasons":["winter"]}]};
@@ -334,9 +317,9 @@
   var SEASON_ORDER = ["winter", "spring", "summer", "fall"];
 
   /* === Dashboard data store === */
-  var dashboardData = DASHBOARD_DATA;
+  var dashboardData = [];   // filled from summaries/sentinel_dashboard.csv (written by the pipeline)
 
-  /* Try to load live dashboard CSV, fall back to embedded */
+  /* Load the dashboard CSV */
   function loadDashboardCSV() {
     fetch("summaries/sentinel_dashboard.csv")
       .then(function (r) { return r.text(); })
@@ -357,7 +340,7 @@
         dashboardData = parsed;
         updateAll();
       })
-      .catch(function () { /* use embedded fallback */ });
+      .catch(function () { /* CSV unavailable (e.g. opened as a local file): table stays empty */ });
   }
 
   /* === Update functions === */

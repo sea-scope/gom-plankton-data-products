@@ -337,7 +337,8 @@ generate_all_predictions <- function(fit_result) {
 #   doy_varname     — "day_of_year" or "day_of_year_adj"
 #   is_sqrt         — TRUE if model uses sqrt transform
 #   method          — "posterior" (try first), "naive", or "zscore"
-#   n_draws         — number of posterior draws (default 1000)
+#   n_draws         — number of posterior draws (default 10000; 1000 left
+#                     borderline intervals sensitive to the R/LAPACK version)
 #
 # Returns: data frame with year, anomaly, anomaly_low, anomaly_high, z_score,
 #          method_used
@@ -346,7 +347,7 @@ generate_all_predictions <- function(fit_result) {
 compute_anomaly <- function(model, focal_years, reference_years, doy,
                             doy_varname = "day_of_year", is_sqrt = FALSE,
                             method = c("posterior", "naive", "zscore"),
-                            n_draws = 1000) {
+                            n_draws = 10000) {
   method <- match.arg(method)
 
   # Build prediction grids for focal and reference years

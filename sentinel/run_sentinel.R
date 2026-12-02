@@ -46,6 +46,11 @@ for (stn in stations) {
 # Step 4: Analysis (WP4b) — GAMs, baselines, anomalies
 # =============================================================================
 
+# DHARMa::simulateResiduals seeds itself (123), but if R has no random-number
+# state yet it draws one extra number after seeding, which shifts the
+# simulations. Setting a seed here gives every DHARMa call the same starting
+# point whether this step runs alone or inside run_pipeline.R.
+set.seed(1)
 source("sentinel/R/analyze_station_data.R")
 
 cat("\n===== Fitting GAMs, generating predictions, and saving diagnostics =====\n")

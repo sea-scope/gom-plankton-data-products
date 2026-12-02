@@ -81,7 +81,7 @@ k_year_seasonal <- 9
 seasons        <- c("spring", "summer", "fall", "winter")
 mid_season_doy <- c(spring = 110, summer = 197, fall = 306, winter = 37)
 
-n_draws      <- 1000   # posterior draws for the anomaly intervals (pipeline value)
+n_draws      <- 10000  # posterior draws for the anomaly intervals (pipeline value)
 anomaly_seed <- 42     # set before each season's draws, as in the pipeline, so reruns match
 # (DHARMa::simulateResiduals seeds itself, seed = 123, so the residual tests
 # also repeat exactly)
