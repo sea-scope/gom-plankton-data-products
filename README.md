@@ -11,7 +11,7 @@ Prepared datasets and web viewers for Gulf of Maine plankton and environmental i
 | [`ecomon/`](ecomon/) | Work in progress, not published: EcoMon Wilkinson Basin (stratum 37) *C. finmarchicus* index built like the WBTS CI. Not in `run_pipeline.R` | none yet |
 | [`geography/`](geography/) | Shared region polygons (CINAR, CPO/SBNMS, EcoMon strata, Bay of Fundy critical habitat) and the region maps | the polygon CSVs |
 
-`index.html` is the landing page. Each product's pages sit in its folder.
+The site is served with GitHub Pages; its landing page is [sea-scope.github.io](https://sea-scope.github.io) (repo `sea-scope.github.io`), which links to each product's viewer. Each product's pages sit in its folder. The root `index.html` here only forwards to the landing page.
 
 ## How the repo works
 
