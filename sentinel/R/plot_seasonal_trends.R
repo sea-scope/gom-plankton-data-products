@@ -36,7 +36,7 @@ if (!exists("predict_seasonal")) {
 
 plot_all_seasonal_trends <- function(
     fit_result,
-    output_dir = file.path("sentinel", "plots")
+    output_dir = file.path(SENTINEL_OUT, "plots")
 ) {
   station_id <- fit_result$station_id
   cfg <- fit_result$config

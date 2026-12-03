@@ -121,19 +121,19 @@ season_labels <- data.frame(
 # 2. READ PIPELINE OUTPUTS
 # ============================================================
 
-prep <- read.csv(file.path("sentinel", "data", "prepared",
+prep <- read.csv(file.path(SENTINEL_OUT, "data", "prepared",
                            paste0(station_id, "_prepared.csv")),
                  stringsAsFactors = FALSE)
 
-enriched <- read.csv(file.path("sentinel", "data", "prepared",
+enriched <- read.csv(file.path(SENTINEL_OUT, "data", "prepared",
                                paste0(station_id, "_prepared_enriched.csv")),
                      stringsAsFactors = FALSE)
 
-pred_long <- read.csv(file.path("sentinel", "summaries", "predictions_long.csv"),
+pred_long <- read.csv(file.path(SENTINEL_OUT, "summaries", "predictions_long.csv"),
                       stringsAsFactors = FALSE) %>%
   filter(station == station_id, season == "phenology")
 
-anom_long <- read.csv(file.path("sentinel", "summaries", "anomalies_long.csv"),
+anom_long <- read.csv(file.path(SENTINEL_OUT, "summaries", "anomalies_long.csv"),
                       stringsAsFactors = FALSE) %>%
   filter(station == station_id)
 
@@ -257,7 +257,7 @@ max_year <- max(anom_long$year)
 for (fmt_name in names(formats)) {
   f <- formats[[fmt_name]]
 
-  out_dir <- file.path("sentinel", "plots", station_id, fmt_name)
+  out_dir <- file.path(SENTINEL_OUT, "plots", station_id, fmt_name)
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   cat("\n=====", fmt_name, "=====\n")
 

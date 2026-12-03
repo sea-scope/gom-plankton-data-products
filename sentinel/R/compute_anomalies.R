@@ -793,8 +793,8 @@ compute_reference_curve <- function(model, reference_years, is_sqrt = FALSE) {
 # Returns: enriched data frame (invisible)
 # =============================================================================
 
-enrich_prepared_data <- function(fit_result, prepared_dir = file.path("sentinel", "data", "prepared"),
-                                 output_dir = file.path("sentinel", "data", "prepared")) {
+enrich_prepared_data <- function(fit_result, prepared_dir = file.path(SENTINEL_OUT, "data", "prepared"),
+                                 output_dir = file.path(SENTINEL_OUT, "data", "prepared")) {
   station_id <- fit_result$station_id
   cfg <- fit_result$config
   models <- fit_result$models

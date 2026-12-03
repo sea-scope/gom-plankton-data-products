@@ -39,7 +39,7 @@ if (!exists("station_config")) {
 
 fit_sentinel_gams <- function(
     station_id,
-    prepared_dir = file.path("sentinel", "data", "prepared")
+    prepared_dir = file.path(SENTINEL_OUT, "data", "prepared")
 ) {
   cfg <- station_config[[station_id]]
   if (is.null(cfg)) stop("Unknown station_id: ", station_id)
@@ -285,7 +285,7 @@ extract_diagnostics <- function(model, station_id, variable, season) {
 
 save_gam_diagnostic_plots <- function(
     fit_result,
-    output_dir = file.path("sentinel", "plots")
+    output_dir = file.path(SENTINEL_OUT, "plots")
 ) {
   station_id <- fit_result$station_id
   models <- fit_result$models

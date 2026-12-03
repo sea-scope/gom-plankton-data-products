@@ -14,6 +14,27 @@ uber_dir <- SENTINEL_UBER_DIR
 # Stations to process
 stations <- c("WBTS", "CMTS")
 
+# Output version
+#   "website"      — drops rows with Counts Flag 4; writes to sentinel/
+#                    (what the web viewer reads)
+#   "presentation" — drops rows with Counts Flag 3 or 4; writes the same
+#                    set of outputs to sentinel/presentation/
+# Counts Flag 3 = uncertain which net was used; 4 = volume filtered unknown.
+# Both affect biomass (g-DW/m2) and counts (#/m2), so the whole row is dropped.
+# Set sentinel_version before sourcing this script to run the other version.
+if (!exists("sentinel_version")) sentinel_version <- "website"
+
+if (sentinel_version == "website") {
+  SENTINEL_OUT      <- "sentinel"
+  drop_counts_flags <- 4
+} else if (sentinel_version == "presentation") {
+  SENTINEL_OUT      <- file.path("sentinel", "presentation")
+  drop_counts_flags <- c(3, 4)
+} else {
+  stop("Unknown sentinel_version: ", sentinel_version)
+}
+cat("Sentinel version:", sentinel_version, "-> writing to", SENTINEL_OUT, "\n")
+
 # =============================================================================
 # Step 1: Station config
 # =============================================================================
@@ -39,7 +60,7 @@ source("sentinel/R/prepare_station_data.R")
 
 for (stn in stations) {
   cat("\n===== Preparing", stn, "=====\n")
-  prepare_station(stn)
+  prepare_station(stn, drop_counts_flags = drop_counts_flags)
 }
 
 # =============================================================================
@@ -68,8 +89,8 @@ fit_results <- analyze_all_stations(stations = stations)
 # Step 6: Presentation and poster figures (WBTS)
 # =============================================================================
 # Reads the files written in Step 4. Writes 16:9 slide versions to
-# sentinel/plots/WBTS/presentation/ and poster-slot versions to
-# sentinel/plots/WBTS/poster/.
+# {SENTINEL_OUT}/plots/WBTS/presentation/ and poster-slot versions to
+# {SENTINEL_OUT}/plots/WBTS/poster/.
 
 source("sentinel/R/plot_presentation_poster_wbts.R")
 

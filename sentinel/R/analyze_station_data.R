@@ -43,8 +43,8 @@ source(file.path("sentinel", "R", "export_sentinel_metadata.R"))
 
 analyze_all_stations <- function(
     stations   = names(station_config),
-    output_dir = file.path("sentinel", "summaries"),
-    plot_dir   = file.path("sentinel", "plots")
+    output_dir = file.path(SENTINEL_OUT, "summaries"),
+    plot_dir   = file.path(SENTINEL_OUT, "plots")
 ) {
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 

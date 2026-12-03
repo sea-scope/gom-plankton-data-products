@@ -77,7 +77,7 @@ ingest_station <- function(
     ),
     mbon_dir    = uber_dir,
     mbon_file   = "2025 MBON Zoop Counts.xlsx",
-    output_dir  = file.path("sentinel", "data", "raw")
+    output_dir  = file.path(SENTINEL_OUT, "data", "raw")
 ) {
 
   cfg <- station_config[[station_id]]

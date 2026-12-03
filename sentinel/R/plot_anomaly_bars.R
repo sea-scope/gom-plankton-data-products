@@ -39,7 +39,7 @@ if (!exists("station_config")) {
 plot_all_anomaly_bars <- function(
     fit_result,
     anomalies_df,
-    output_dir = file.path("sentinel", "plots"),
+    output_dir = file.path(SENTINEL_OUT, "plots"),
     pad_frac = 1.0
 ) {
   station_id <- fit_result$station_id
@@ -53,7 +53,7 @@ plot_all_anomaly_bars <- function(
                        cfg$reference_period[2], " (n = ", length(ref_years), ")")
 
   # Load enriched prepared data for jittered raw points
-  enriched_file <- file.path("sentinel", "data", "prepared",
+  enriched_file <- file.path(SENTINEL_OUT, "data", "prepared",
                               paste0(station_id, "_prepared_enriched.csv"))
   enriched_df <- NULL
   if (file.exists(enriched_file)) {

@@ -37,7 +37,7 @@ if (!exists("station_config")) {
 plot_all_anomaly_timeseries <- function(
     fit_result,
     anomalies_df,
-    output_dir = file.path("sentinel", "plots")
+    output_dir = file.path(SENTINEL_OUT, "plots")
 ) {
   station_id <- fit_result$station_id
   cfg <- fit_result$config

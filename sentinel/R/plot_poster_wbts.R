@@ -60,7 +60,7 @@ point_scale <- 1.3
 # legend sits clear of the data (fraction of the y range)
 legend_headroom <- 0.14
 
-out_dir <- file.path("sentinel", "plots", station_id, "poster")
+out_dir <- file.path(SENTINEL_OUT, "plots", station_id, "poster")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 
@@ -71,7 +71,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # back-transformed (pipeline breaks: 100..500 -> 10..250 thousand m-2).
 # ============================================================
 
-prep <- read.csv(file.path("sentinel", "data", "prepared",
+prep <- read.csv(file.path(SENTINEL_OUT, "data", "prepared",
                            paste0(station_id, "_prepared.csv")),
                  stringsAsFactors = FALSE)
 
@@ -99,7 +99,7 @@ obs <- obs %>% arrange(year_period)
 # fit and se_fit are on the sqrt scale; ribbon = fit +/- 1.96 SE.
 # ============================================================
 
-pheno <- read.csv(file.path("sentinel", "summaries", "predictions_long.csv"),
+pheno <- read.csv(file.path(SENTINEL_OUT, "summaries", "predictions_long.csv"),
                   stringsAsFactors = FALSE) %>%
   filter(station == station_id, variable == "CI", season == "phenology") %>%
   mutate(fit_low  = fit - 1.96 * se_fit,
@@ -116,7 +116,7 @@ cat("Phenology curve year:", unique(pheno$year), "\n")
 # excludes zero.
 # ============================================================
 
-anom <- read.csv(file.path("sentinel", "summaries", "anomalies_long.csv"),
+anom <- read.csv(file.path(SENTINEL_OUT, "summaries", "anomalies_long.csv"),
                  stringsAsFactors = FALSE) %>%
   filter(station == station_id, variable == "CI", season == "winter") %>%
   mutate(anomaly      = anomaly / 1000,
@@ -128,7 +128,7 @@ anom <- read.csv(file.path("sentinel", "summaries", "anomalies_long.csv"),
 
 # Each winter tow's difference from the reference-period prediction
 # (reference_difference_CI, written by the pipeline's enrich step)
-tows <- read.csv(file.path("sentinel", "data", "prepared",
+tows <- read.csv(file.path(SENTINEL_OUT, "data", "prepared",
                            paste0(station_id, "_prepared_enriched.csv")),
                  stringsAsFactors = FALSE) %>%
   filter(season == "winter", !is.na(reference_difference_CI)) %>%

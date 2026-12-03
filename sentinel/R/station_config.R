@@ -6,6 +6,12 @@
 # downstream analysis code needs to change.
 # =============================================================================
 
+# Output root for everything the pipeline writes (data/, summaries/, plots/).
+# run_sentinel.R sets this: "sentinel" for the website version, or
+# "sentinel/presentation" for the version without Counts Flag 3 rows.
+# Default here so scripts sourced on their own still write to sentinel/.
+if (!exists("SENTINEL_OUT")) SENTINEL_OUT <- "sentinel"
+
 station_config <- list(
 
   WBTS = list(

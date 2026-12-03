@@ -26,7 +26,7 @@ if (!exists("station_config")) {
 # =============================================================================
 
 export_sentinel_metadata <- function(
-    plot_dir = file.path("sentinel", "plots"),
+    plot_dir = file.path(SENTINEL_OUT, "plots"),
     stations = names(station_config)
 ) {
   variables <- c("CI", "CSI", "DW")

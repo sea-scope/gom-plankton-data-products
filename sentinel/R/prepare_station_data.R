@@ -59,14 +59,20 @@ if (!exists("station_config")) {
 #   station_id  — "WBTS" or "CMTS" (must match a key in station_config)
 #   input_dir   — where to find raw CSVs (default: sentinel/data/raw)
 #   output_dir  — where to write prepared CSVs (default: sentinel/data/prepared)
+#   drop_counts_flags — Counts Flag values whose rows are removed entirely
+#                 (default NULL = keep all rows). Set in run_sentinel.R:
+#                 the website version drops 4, the presentation version
+#                 drops 3 and 4 (3 = uncertain which net was used,
+#                 4 = volume filtered unknown; both affect g-DW/m2 and #/m2).
 #
 # Returns: path to the written CSV (invisibly)
 # =============================================================================
 
 prepare_station <- function(
     station_id,
-    input_dir  = file.path("sentinel", "data", "raw"),
-    output_dir = file.path("sentinel", "data", "prepared")
+    input_dir  = file.path(SENTINEL_OUT, "data", "raw"),
+    output_dir = file.path(SENTINEL_OUT, "data", "prepared"),
+    drop_counts_flags = NULL
 ) {
 
   cfg <- station_config[[station_id]]
@@ -91,6 +97,17 @@ prepare_station <- function(
 
   data <- data %>% filter(Station == cfg$station_code)
   cat("  After station filter (", cfg$station_code, "):", nrow(data), "rows\n")
+
+  # -------------------------------------------------------------------------
+  # Drop rows by Counts Flag (presentation version only)
+  # -------------------------------------------------------------------------
+
+  if (!is.null(drop_counts_flags)) {
+    drop <- !is.na(data$Counts_Flag) & data$Counts_Flag %in% drop_counts_flags
+    cat("  Dropping", sum(drop), "rows with Counts Flag",
+        paste(drop_counts_flags, collapse = ", "), "\n")
+    data <- data[!drop, ]
+  }
 
   # -------------------------------------------------------------------------
   # Filter by deep tow depth (station-specific, NULL = no filter)
