@@ -145,8 +145,7 @@ anom_long <- read.csv(file.path(SENTINEL_OUT, "summaries", "anomalies_long.csv")
 # CSI and DW data together.
 # ============================================================
 
-has_data  <- (!is.na(prep$CI) & prep$CI > 0) | !is.na(prep$CSI) |
-             (!is.na(prep$DW) & prep$DW > 0)
+has_data  <- !is.na(prep$CI) | !is.na(prep$CSI) | !is.na(prep$DW)
 all_years <- sort(unique(prep$year[has_data]))
 aes_cfg   <- build_year_period_aesthetics(all_years, ref_years)
 
@@ -156,8 +155,8 @@ legend_labels <- gsub(" - ", "â€“", aes_cfg$levels)   # "2004 - 2010" -> "2004â€
 # ============================================================
 # 4. PHENOLOGY DATA
 # Observations use the same filters as the GAMs (fit_sentinel_gams.R):
-# CI and DW present and > 0, then sqrt-transformed because the models are fit
-# on sqrt; CSI present, untransformed. The y-axis labels for CI and DW are
+# CI and DW present (zeros kept), then sqrt-transformed because the models are
+# fit on sqrt; CSI present, untransformed. The y-axis labels for CI and DW are
 # back-transformed (pipeline breaks in theme_sentinel.R).
 # Curves: predictions_long holds each phenology GAM predicted for the middle
 # year of the record, the same curve the pipeline plots. fit and se_fit are on
@@ -165,9 +164,9 @@ legend_labels <- gsub(" - ", "â€“", aes_cfg$levels)   # "2004 - 2010" -> "2004â€
 # ============================================================
 
 obs <- list(
-  CI  = prep %>% filter(!is.na(CI), CI > 0) %>% mutate(y = sqrt(CI)),
-  CSI = prep %>% filter(!is.na(CSI))        %>% mutate(y = CSI),
-  DW  = prep %>% filter(!is.na(DW), DW > 0) %>% mutate(y = sqrt(DW))
+  CI  = prep %>% filter(!is.na(CI))  %>% mutate(y = sqrt(CI)),
+  CSI = prep %>% filter(!is.na(CSI)) %>% mutate(y = CSI),
+  DW  = prep %>% filter(!is.na(DW))  %>% mutate(y = sqrt(DW))
 )
 
 pheno <- list()

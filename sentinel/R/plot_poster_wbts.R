@@ -66,7 +66,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ============================================================
 # 2. OBSERVATIONS (phenology points)
-# Same filter the GAMs use (CI present and > 0). The phenology model is fit
+# Same filter the GAMs use (CI present, zeros kept). The phenology model is fit
 # on sqrt(CI), so points go on the sqrt scale and the y-axis labels are
 # back-transformed (pipeline breaks: 100..500 -> 10..250 thousand m-2).
 # ============================================================
@@ -78,13 +78,12 @@ prep <- read.csv(file.path(SENTINEL_OUT, "data", "prepared",
 # Year periods exactly as the pipeline builds them: reference years,
 # middle years, then the most recent 3 years each on their own.
 # The pipeline takes the year range from the CI, CSI and DW data together.
-has_data <- (!is.na(prep$CI) & prep$CI > 0) | !is.na(prep$CSI) |
-            (!is.na(prep$DW) & prep$DW > 0)
+has_data <- !is.na(prep$CI) | !is.na(prep$CSI) | !is.na(prep$DW)
 all_years <- sort(unique(prep$year[has_data]))
 aes_cfg   <- build_year_period_aesthetics(all_years, ref_years)
 
 obs <- prep %>%
-  filter(!is.na(CI), CI > 0) %>%
+  filter(!is.na(CI)) %>%
   mutate(CI_sqrt = sqrt(CI))
 obs <- aes_cfg$assign_fn(obs)
 

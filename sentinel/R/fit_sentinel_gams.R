@@ -57,15 +57,20 @@ fit_sentinel_gams <- function(
   # ---------------------------------------------------------------------------
   # Prepare variable-specific datasets with transforms
   # ---------------------------------------------------------------------------
+  # Zeros are kept: a counted sample with no CIII-adult Calanus is a real
+  # observation, and sqrt(0) is defined. Samples that were not counted, or
+  # were flagged, are already NA from prepare_station_data.R. (The old
+  # "CI > 0" filter came from the reference scripts and was likely left over
+  # from an earlier log transform; no negative values exist in UBER.)
   ci_data <- data %>%
-    filter(!is.na(CI), CI > 0) %>%
+    filter(!is.na(CI)) %>%
     mutate(CI = sqrt(CI))
 
   csi_data <- data %>%
     filter(!is.na(CSI))
 
   dw_data <- data %>%
-    filter(!is.na(DW), DW > 0) %>%
+    filter(!is.na(DW)) %>%
     mutate(DW = sqrt(DW))
 
   # ---------------------------------------------------------------------------
