@@ -36,4 +36,14 @@ The site is served with GitHub Pages; its landing page is [sea-scope.github.io](
 - Code, prepared data and published tables were carried over unchanged apart from paths. The next full pipeline run will re-check them.
 - The DFO and satellite viewer images are not yet committed. They will be re-rendered at 150 dpi on that run, then added.
 
+## Funding
+
+This work is supported by several NOAA awards, including:
+
+- the Gulf of Maine Multi-Trophic Marine Biodiversity Observation Network (MBON), NA24NOSX012C0020;
+- the Cooperative Institute for the North Atlantic Region (CINAR), NA24OARX432C008;
+- the NOAA Climate Program Office, award NA22OAR4310557 to NERACOOS, with subawards to the University of Maine and the Woods Hole Oceanographic Institution (the sentinel indicators and the Stellwagen Bank National Marine Sanctuary viewers).
+
+These data and related items of information have not been formally disseminated by NOAA, and do not represent any agency determination, view, or policy.
+
 **Maintainer:** Cameron Thompson, NERACOOS
